@@ -1,0 +1,25 @@
+== baseline copy of main: unit tests
+ℹ pass 11 ℹ fail 0 
+== F1 mutation: remove the new 121-minute branch from messages.js; do the tests notice?
+lines containing 'exceeds' after mutation: 0
+ℹ pass 11 ℹ fail 0 
+== F2 mutation: replace the non-numeric message with the single letter x; do the tests notice?
+mutated
+ℹ pass 11 ℹ fail 0 
+== F3 message('invalid_duration') called without a context object
+THROWS: TypeError: Cannot read properties of undefined (reading 'duration')
+== F4 callers of message() outside messages.js (who could pass no context?)
+/Users/talgatkozahmetov/Downloads/smart-campus-team-workflow/code-based/js/checker.js:7:    if (!v.ok) return {available: false, reasonCode: v.code, message: C.messages.message(v.code, v)};
+/Users/talgatkozahmetov/Downloads/smart-campus-team-workflow/code-based/js/checker.js:9:    return {available: a.available, reasonCode: a.code, message: C.messages.message(a.code, {start: v.start, duration: v.duration, conflict: a.conflict})};
+== F5 markup / odd input through the real entry point (checker.check)
+"<img src=x onerror=alert(1)>" -> Input error: duration must be a whole number of minutes, more than 0 and at most 120.
+"0121" -> Input error: 121 minutes exceeds the maximum allowed duration of 120 minutes. Please enter 120 minutes or less.
+"9999" -> Input error: 9999 minutes exceeds the maximum allowed duration of 120 minutes. Please enter 120 minutes or less.
+"1e3" -> Input error: duration must be a whole number of minutes, more than 0 and at most 120.
+== F6 UI output uses textContent only: innerHTML in code (comment lines excluded)
+innerHTML occurrences outside comments: 0
+22:    why.textContent = res.message; box.append(big, why);
+== F7 risky patterns in lines added since the baseline commit d8f776e (code-based + tests)
+none
+== F8 cost: wall time of the whole unit-test run on the unmodified copy
+unit test run: 79 ms
