@@ -13,7 +13,7 @@ Classes: **confirmed** = reproduced by a command or test; **unverified** = plaus
 
 | # | Perspective | Finding (what the AI claimed) | File:line | Severity | Class | How it was verified |
 |---|---|---|---|---|---|---|
-| F1 | tests | The new 121-minute message is not protected by any test. | `code-based/js/messages.js:13-15`; no `exceeds`/`maximum` assertion anywhere in `tests/` | medium | **confirmed** | Mutation: removed the new branch from a temp copy -> unit tests still `pass 11 / fail 0` (`ai_review_checks_output.txt`, section F1). Issue #2 asked for this assertion once #1 is merged; PR #6 says "Closes #2" without it. |
+| F1 | tests | The new 121-minute message is not protected by any test. | `code-based/js/messages.js:13-15`; no `exceeds`/`maximum` assertion anywhere in `tests/` | medium | **confirmed** | Mutation: removed the new branch from a temp copy -> unit tests still `pass 11 / fail 0` (`ai_review_checks_output.txt`, section F1). Correction after review on this PR: a weak assertion DOES exist (`tests/code_unit_tests.js:20`, `assert.match(..., /120/)`), but the old generic message also contains "120", so it cannot tell the new message from the old one. Issue #2 asked for an assertion that proves the new behaviour; PR #6 says "Closes #2" without it. |
 | F2 | tests | The "message stays readable" test is a weak assertion: it only checks "non-empty string, no null/undefined/NaN". | `tests/code_unit_tests.js:46-47` | low | **confirmed** | Mutation: replaced the non-numeric message with the single letter `x` -> tests still `pass 11 / fail 0` (section F2). |
 | F3 | tests / failure handling | `message("invalid_duration")` now throws when no context object is passed; before PR #7 this code path never read `ctx`. | `code-based/js/messages.js:14` (`ctx.duration`) | low (latent) | **confirmed** | Run: `TypeError: Cannot read properties of undefined (reading 'duration')` (section F3). Grep of callers shows only `checker.js:7` and `checker.js:9`, both pass a context, so no user-visible effect today (section F4). |
 | F4 | security | Putting the entered duration into the message could allow markup/script injection. | `code-based/js/messages.js:15`, `code-based/js/ui.js:22` | - | **unsupported** | The value is a number from `parseDuration` (`/^\d{1,4}$/`, 4 digits max); `<img src=x onerror=alert(1)>` is rejected with the generic message (section F5); `ui.js` sets `textContent` and has no `innerHTML` outside a comment (section F6). |
@@ -26,6 +26,9 @@ Classes: **confirmed** = reproduced by a command or test; **unverified** = plaus
 - 8 findings: 3 confirmed (F1, F2, F3), 1 unverified (F8), 4 unsupported (F4-F7). No AI claim was accepted without a check.
 - The PRs themselves are safe to keep merged: no booking logic or fictional data changed, nothing unsafe was added.
 - Recommended follow-up (not done here): small PR from the test author adding the 121 message assertion (fixes F1) and a stricter message assertion (fixes F2); optional guard `ctx = ctx || {}` in `messages.js` (F3).
+
+## Changes after human review of this PR
+Reviewer `Aksunkar7` could not reproduce F1/F2 on Node v22 because the script grepped the spec-reporter line `ℹ pass`, which node prints only on some versions/terminals, and the script still exited 0. Fixed: the script now forces `--test-reporter=tap`, uses `set -euo pipefail`, prints `FAIL:` and stops if a section captures no counts or if a mutation target text has moved (tested by renaming the message text in a copy), cleans its temp directory with `trap`, and strips machine paths from the saved output. The F1 evidence wording above was corrected at the same reviewer's suggestion.
 
 ## Reproduce
 ```bash
