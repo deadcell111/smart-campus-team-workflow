@@ -27,3 +27,23 @@ test("availability() is pure and works on any booking list", () => {
   const list = [{title: "x", start: 100, end: 200}]; const snap = JSON.stringify(list);
   assert.equal(a.availability(150, 10, false, list).code, "overlap"); assert.equal(a.availability(200, 10, false, list).code, "ok"); assert.equal(JSON.stringify(list), snap);
 });
+
+
+// --- Issue #2: regression coverage for the invalid-duration path ---
+test("AC2+AC5 an invalid duration never touches the bookings (#2)", () => {
+  const before = JSON.stringify(data.bookings);
+  for (const d of ["121", "0", "999", "abc", "1.5", "-5"]) {
+    const r = checker.check("11:30", d, false);
+    assert.equal(r.available, false, "available for " + d);
+    assert.equal(r.reasonCode, "invalid_duration", "reasonCode for " + d);
+  }
+  assert.equal(JSON.stringify(data.bookings), before, "bookings changed");
+  assert.ok(Object.isFrozen(data.bookings) && data.bookings.every(Object.isFrozen));
+});
+test("AC6 the invalid-duration message stays readable for non-numeric input (#2)", () => {
+  for (const d of ["abc", "1.5", "", "-5", null, undefined]) {
+    const m = checker.check("11:30", d, false).message;
+    assert.ok(typeof m === "string" && m.length > 0, "empty message for " + d);
+    assert.doesNotMatch(m, /null|undefined|NaN/, "placeholder leaked for " + d);
+  }
+});
