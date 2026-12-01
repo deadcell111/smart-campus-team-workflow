@@ -10,7 +10,11 @@ globalThis.Campus = globalThis.Campus || {};
       case "overlap": return "Unavailable: overlaps \"" + ctx.conflict.title + "\" (" + hhmm(ctx.conflict.start) + "-" + hhmm(ctx.conflict.end) + ").";
       case "blocked": return "Unavailable: the room is blocked.";
       case "invalid_start": return "Input error: enter the start time as HH:MM, for example 11:30.";
-      case "invalid_duration": return "Input error: duration must be a whole number of minutes, more than 0 and at most " + maxDuration + ".";
+      case "invalid_duration":
+        if (Number.isFinite(ctx.duration) && ctx.duration > maxDuration) {
+          return "Input error: " + ctx.duration + " minutes exceeds the maximum allowed duration of " + maxDuration + " minutes. Please enter " + maxDuration + " minutes or less.";
+        }
+        return "Input error: duration must be a whole number of minutes, more than 0 and at most " + maxDuration + ".";
       case "invalid_past": return "Input error: the start time must be later than the current time (" + hhmm(now) + ").";
       case "invalid_range": return "Input error: the booking must end by 24:00 on the same day.";
       default: return "Input error: invalid request.";
