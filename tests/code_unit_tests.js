@@ -45,5 +45,15 @@ test("AC6 the invalid-duration message stays readable for non-numeric input (#2)
     const m = checker.check("11:30", d, false).message;
     assert.ok(typeof m === "string" && m.length > 0, "empty message for " + d);
     assert.doesNotMatch(m, /null|undefined|NaN/, "placeholder leaked for " + d);
+    assert.match(m, /duration/i, "message must name what was wrong for " + d);
+    assert.match(m, /120/, "message must state the limit for " + d);
+  }
+});
+test("AC6 the over-limit message names the rejected value and the limit (#2)", () => {
+  for (const d of ["121", "999", "9999"]) {
+    const r = checker.check("11:00", d, false);
+    assert.equal(r.reasonCode, "invalid_duration", "reasonCode for " + d);
+    assert.match(r.message, /120/, "message must state the 120-minute limit for " + d);
+    assert.match(r.message, new RegExp("\\b" + d + "\\b"), "message must repeat the entered value " + d);
   }
 });
