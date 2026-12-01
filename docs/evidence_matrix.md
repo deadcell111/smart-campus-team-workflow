@@ -19,3 +19,7 @@ Screenshots to capture: issue list/board, PR #1 conversation (review comments), 
 | Talgat | repo owner, AI review, agent design, merge | TODO | TODO |
 | Member B | author #1, reviewer #2 | TODO | TODO |
 | Member C | author #2, reviewer #1 | TODO | TODO |
+
+## Reflection
+
+During the code review of PR #6, I checked the regression tests for invalid duration inputs and booking data integrity. I verified that the tests cover values such as 0, 121, 999, and non-numeric inputs, and that all bookings remain unchanged. I also identified that the readability test could be stronger by checking meaningful user-facing feedback instead of only checking for empty messages and technical placeholders. After PR #7 was merged, the integrated tests successfully verified that the 121-minute error message mentions the 120-minute limit.
