@@ -1,0 +1,33 @@
+baseline = d8f776e   final = 1a4e61d
+
+=== base: node tests/code_shared_cases.js
+code-based shared cases: 8/8
+=== base: node --test tests/code_unit_tests.js
+# tests 9
+# pass 9
+# fail 0
+
+=== final: node tests/code_shared_cases.js
+code-based shared cases: 8/8
+=== final: node --test tests/code_unit_tests.js
+# tests 12
+# pass 12
+# fail 0
+
+=== observed cases on base (case | input | code | available | message)
+duration 0 | 11:00 / 0 | invalid_duration | false | Input error: duration must be a whole number of minutes, more than 0 and at most 120.
+duration 120 (max) | 11:00 / 120 | ok | true | Available: Room B-204 is free from 11:00 to 13:00.
+duration 121 | 11:00 / 121 | invalid_duration | false | Input error: duration must be a whole number of minutes, more than 0 and at most 120.
+overlap | 10:30 / 60 | overlap | false | Unavailable: overlaps "Algorithms seminar" (10:00-11:00).
+blocked room | 11:30 / 60 / blocked | blocked | false | Unavailable: the room is blocked.
+adjacent interval | 11:00 / 60 | ok | true | Available: Room B-204 is free from 11:00 to 12:00.
+bookings unchanged after all checks | true
+
+=== observed cases on final (case | input | code | available | message)
+duration 0 | 11:00 / 0 | invalid_duration | false | Input error: duration must be a whole number of minutes, more than 0 and at most 120.
+duration 120 (max) | 11:00 / 120 | ok | true | Available: Room B-204 is free from 11:00 to 13:00.
+duration 121 | 11:00 / 121 | invalid_duration | false | Input error: 121 minutes exceeds the maximum allowed duration of 120 minutes. Please enter 120 minutes or less.
+overlap | 10:30 / 60 | overlap | false | Unavailable: overlaps "Algorithms seminar" (10:00-11:00).
+blocked room | 11:30 / 60 / blocked | blocked | false | Unavailable: the room is blocked.
+adjacent interval | 11:00 / 60 | ok | true | Available: Room B-204 is free from 11:00 to 12:00.
+bookings unchanged after all checks | true
