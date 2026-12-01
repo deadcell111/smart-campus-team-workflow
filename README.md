@@ -28,3 +28,8 @@ Baseline result (commit recorded in `docs/evidence_matrix.md`): shared cases 8/8
 
 ## Acceptance criteria (shared)
 AC1 start is in the future. AC2 duration > 0 and <= 120 minutes. AC3 overlapping bookings are unavailable. AC4 blocked room is unavailable. AC5 result is clear and bookings stay unchanged. AC6 invalid inputs show understandable feedback.
+
+## Results of the team exercise (Practice #13)
+- Evidence chain (issue -> branch -> commit -> PR -> reviewer -> tests -> merge): `docs/evidence_matrix.md`; test table: `docs/test_table.md`; AI review: `docs/ai_review_log.md`; agent safeguards: `docs/background_agent_task.md`; reflections: `docs/reflection.md`; screenshots: `evidence/screenshots/`.
+- Live demo: https://deadcell111.github.io/smart-campus-team-workflow/code-based/index.html
+- Final tests: shared 8/8, unit 12/12.

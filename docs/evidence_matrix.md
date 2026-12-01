@@ -1,25 +1,38 @@
-# Evidence matrix  (do not invent results; write "not done" for steps not completed)
+# Evidence matrix (real IDs only; steps that were not done are marked as such)
 
-Repository: https://github.com/deadcell111/smart-campus-team-workflow
-Baseline commit: `d8f776e` (on main, before any change) | Final commit on main: `TODO`
+| Item | Value |
+|---|---|
+| Repository | https://github.com/deadcell111/smart-campus-team-workflow (public) |
+| Baseline commit | `d8f776e` (`ed4ec4c` = same code + baseline ID recorded) - tests: shared 8/8, unit 9/9 |
+| Final commit on `main` (before this evidence PR) | `1a4e61d` (merge of PR #12) - tests: shared 8/8, unit 12/12 |
+| Live demo (GitHub Pages) | https://deadcell111.github.io/smart-campus-team-workflow/code-based/index.html |
+| Date of the work | 2026-12-01 |
 
-| Issue | Owner | Branch | Commit IDs | Pull request | Reviewer | Test result (before -> after) | Merge status |
+## Chain: issue -> branch -> commit -> pull request -> reviewer -> test result -> merge
+| Issue | Owner | Branch | Commit(s) | PR | Reviewer(s) | Test result (before -> after) | Merge |
 |---|---|---|---|---|---|---|---|
-| #1 clearer message for duration > 120 | TODO (B) | fix/duration-feedback | TODO | PR # TODO | TODO (C) | baseline 8/8 + 9/9 -> TODO | TODO |
-| #2 regression test for 121 minutes | TODO (C) | test/duration-121-regression | TODO | PR # TODO | TODO (B) | TODO | TODO |
-| #3 background-agent task design | Talgat | docs/agent-task | TODO | PR # TODO | TODO | n/a (docs) | TODO |
-| #4 AI review log | Talgat | docs/ai-review-log | TODO | PR # TODO | TODO | n/a (docs) | TODO |
-| #5 evidence + reflection | Talgat | docs/evidence | TODO | PR # TODO | TODO | n/a (docs) | TODO |
+| #1 clearer message for duration > 120 | bekksr | `fix/duration-feedback` | `91b1bee` | #7 (bekksr) | deadcell111 approved; **no teammate review** | shared 8/8, unit 9/9 -> 8/8, 9/9 | merged `bae2f53` |
+| #2 regression test for 121 min | Aksunkar7 | `test/duration-121-regression` | `34fe461` | #6 (Aksunkar7) | deadcell111 approved (1 PR comment by Aksunkar7); **no teammate review** | unit 9/9 -> 11/11 | merged `5c9c895` |
+| #3 background-agent task design | deadcell111 | `docs/agent-task` | `3631535`, `c61ec55` | #8 (deadcell111) | bekksr approved; Aksunkar7 left 2 substantive comments, answered | docs only | merged `3eae401` |
+| #4 AI review log | deadcell111 | `docs/ai-review-log` | `baf5183`, `5cd218c`, `7d706a4` | #9 (deadcell111) | Aksunkar7: 2 substantive comments + approval; I answered and fixed `tools/ai_review_checks.sh` | check script re-run, output saved | merged `e40f953` |
+| (reflection) Member B reflection | bekksr | `docs/member-b-reflection` | `c07e6e9` | #10 (bekksr) | deadcell111 approved | docs only | merged `2c1f17e` |
+| #11 assert over-limit message (from AI review F1/F2) | Aksunkar7 | `test/121-message-assertion` | `a96ec3d` | #12 (Aksunkar7) | deadcell111 approved; bekksr commented (see below) | unit 11/11 -> 12/12; removing the new message code now fails 1 test | merged `1a4e61d` |
+| #5 evidence + reflection + submission | deadcell111 | `docs/evidence-matrix` | this PR | see the PR list | requested from a teammate | - | pending a teammate approval |
 
-Screenshots to capture: issue list/board, PR #1 conversation (review comments), before/after validation message, PR #2 conversation, final `git log --oneline --graph`.
-
-## Contribution per member (for the submission email)
-| Member | Role | Authored PRs / commits | Reviewed PRs |
+## Contribution per member (links)
+| Member (GitHub) | Role | Authored PRs / commits | Reviewed PRs |
 |---|---|---|---|
-| Talgat | repo owner, AI review, agent design, merge | TODO | TODO |
-| Member B | author #1, reviewer #2 | TODO | TODO |
-| Member C | author #2, reviewer #1 | TODO | TODO |
+| Talgat Kozhakhmetov (`deadcell111`) | repo owner, baseline commit, issues, AI review, agent-task design, evidence | #8, #9, this evidence PR; commits `d8f776e`, `ed4ec4c`, `3631535`, `c61ec55`, `baf5183`, `5cd218c`, `7d706a4` | approved #6, #7, #10, #12 |
+| bekksr (Member B) | author of Issue #1 fix, reflection | #7 (`91b1bee`), #10 (`c07e6e9`) | #8 (approved), #12 (commented) |
+| Aksunkar7 (Member C) | author of Issue #2 and #11 tests | #6 (`34fe461`), #12 (`a96ec3d`) | #8 (2 substantive comments), #9 (2 substantive comments + approval) |
+PR links: https://github.com/deadcell111/smart-campus-team-workflow/pull/6 (…/7, /8, /9, /10, /12).
 
-## Reflection
+## Not done / caveats (stated honestly)
+- **PR #6 and #7 were not reviewed by a teammate before merge.** The only approval was from the repo owner; the planned cross-review (B reviews #6, C reviews #7) did not happen. Teammate reviews exist for #8, #9 and #12.
+- **PR #12 was merged with an unanswered review comment.** bekksr wrote that the RegExp in the test "does not correctly check word boundaries". This was checked on the merged code (`new RegExp("\\b"+d+"\\b")` matches 121, 999 and 9999 in the real messages and does not match "1210"; evidence in the reply on PR #12), so the finding is classified **unsupported**. The reply was posted after the merge.
+- The practice asked for a human review of the author's PR with two comments and an author response; this is fully evidenced only for PR #8 and PR #9 (comments, author replies, branch updates). The AI review (PR #9) was written after #6/#7 were merged and did not gate those merges.
+- Issues #1 and #2 had stale `status: todo` labels after merge; they were corrected on 2026-12-01 (before the screenshots in `evidence/screenshots/`).
+- No reflection by Aksunkar7 was found in the repository at the time of writing (see `docs/reflection.md`).
 
-During the code review of PR #6, I checked the regression tests for invalid duration inputs and booking data integrity. I verified that the tests cover values such as 0, 121, 999, and non-numeric inputs, and that all bookings remain unchanged. I also identified that the readability test could be stronger by checking meaningful user-facing feedback instead of only checking for empty messages and technical placeholders. After PR #7 was merged, the integrated tests successfully verified that the 121-minute error message mentions the 120-minute limit.
+## Screenshots (`evidence/screenshots/`)
+`before_121_minutes_message.png`, `after_121_minutes_message.png` (same input 11:00 / 121), `issues_list_all.png` (issue list with labels/owners = board substitute), `pr_list_all.png`, `pr7_conversation.png`, `pr8_conversation.png`, `pr9_conversation.png`, `pr12_conversation.png`, `commit_history_main.png`; text: `evidence/final_git_log.txt`, `evidence/test_evidence_baseline_vs_final.txt`.

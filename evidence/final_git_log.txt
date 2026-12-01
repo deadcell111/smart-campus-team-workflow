@@ -1,0 +1,39 @@
+*   1a4e61d Merge pull request #12 from deadcell111/test/121-message-assertion
+|\  
+| * a96ec3d test: assert the over-limit message names the entered value and the limit (#11)
+* |   e40f953 Merge pull request #9 from deadcell111/docs/ai-review-log
+|\ \  
+| * | 7d706a4 docs/tools: address review - reporter-independent unit(), fail loudly, portable output, correct F1 wording (#4)
+| * | 5cd218c docs: correct message length in AI review log (#4)
+| * | baf5183 docs: add AI review log with mutation-check evidence (#4)
+* | |   2c1f17e Merge pull request #10 from deadcell111/docs/member-b-reflection
+|\ \ \  
+| |_|/  
+|/| |   
+| * | c07e6e9 docs: add Member B reflection for Practice 13
+| |/  
+* |   3eae401 Merge pull request #8 from deadcell111/docs/agent-task
+|\ \  
+| |/  
+|/|   
+| * c61ec55 docs: address review - stronger 121 assertion, non-numeric case, record base commit and rebase step (#3)
+| * 3631535 docs: add background-agent task for the 121-minute test (#3)
+|/  
+*   5c9c895 Merge pull request #6 from deadcell111/test/duration-121-regression
+1a4e61d bekksr Merge pull request #12 from deadcell111/test/121-message-assertion
+e40f953 Talgat Merge pull request #9 from deadcell111/docs/ai-review-log
+2c1f17e bekksr Merge pull request #10 from deadcell111/docs/member-b-reflection
+a96ec3d Aksungkar test: assert the over-limit message names the entered value and the limit (#11)
+3eae401 bekksr Merge pull request #8 from deadcell111/docs/agent-task
+7d706a4 Talgat docs/tools: address review - reporter-independent unit(), fail loudly, portable output, correct F1 wording (#4)
+c61ec55 Talgat docs: address review - stronger 121 assertion, non-numeric case, record base commit and rebase step (#3)
+c07e6e9 beka docs: add Member B reflection for Practice 13
+5cd218c Talgat docs: correct message length in AI review log (#4)
+baf5183 Talgat docs: add AI review log with mutation-check evidence (#4)
+3631535 Talgat docs: add background-agent task for the 121-minute test (#3)
+5c9c895 Talgat Merge pull request #6 from deadcell111/test/duration-121-regression
+bae2f53 Talgat Merge pull request #7 from deadcell111/fix/duration-feedback
+91b1bee beka fix: explain maximum duration in the invalid-duration message (#1)
+34fe461 Aksungkar test: assert bookings unchanged and readable message for invalid duration (#2)
+ed4ec4c Talgat docs: record baseline commit ID in evidence matrix
+d8f776e Talgat chore: baseline - Smart Campus checker, README, .gitignore, tests, team templates
