@@ -1,0 +1,3 @@
+0 {"available":false,"reasonCode":"invalid_duration","message":"Input error: duration must be a whole number of minutes, more than 0 and at most 120."}
+120 {"available":false,"reasonCode":"overlap","message":"Unavailable: overlaps \"Club meeting\" (13:00-14:30)."}
+121 {"available":false,"reasonCode":"invalid_duration","message":"Input error: duration must be a whole number of minutes, more than 0 and at most 120."}

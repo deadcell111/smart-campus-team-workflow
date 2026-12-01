@@ -1,0 +1,17 @@
+✔ AC1 start == now rejected, now+1 accepted (0.732708ms)
+✔ AC2 duration 1 and exactly 120 allowed, 0 and 121 rejected (0.103208ms)
+✔ AC3 touching start and end do not overlap, 1 minute of overlap does (0.132417ms)
+✔ AC4 blocked wins over a free slot but input errors are reported first (0.069666ms)
+✔ day boundary: ends exactly 24:00 ok, spills past midnight rejected (0.469666ms)
+✔ AC6 malformed input gets a specific input error (0.13375ms)
+✔ messages are non-empty and mention the reason (0.12475ms)
+✔ AC5 checks never modify the bookings (deep frozen, equal before/after) (0.142958ms)
+✔ availability() is pure and works on any booking list (0.078459ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.153208
