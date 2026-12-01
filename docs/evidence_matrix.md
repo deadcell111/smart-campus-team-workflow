@@ -1,7 +1,7 @@
 # Evidence matrix  (do not invent results; write "not done" for steps not completed)
 
 Repository: https://github.com/deadcell111/smart-campus-team-workflow
-Baseline commit: `BASELINE_ID` (on main, before any change) | Final commit on main: `TODO`
+Baseline commit: `d8f776e` (on main, before any change) | Final commit on main: `TODO`
 
 | Issue | Owner | Branch | Commit IDs | Pull request | Reviewer | Test result (before -> after) | Merge status |
 |---|---|---|---|---|---|---|---|
